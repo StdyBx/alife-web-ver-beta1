@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artificial Life Simulation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 data-lang-key="title">Artificial Life Simulation</h1>
+            <div class="lang-switcher">
+                <span>EN</span>
+                <label class="switch">
+                    <input type="checkbox" id="langToggle">
+                    <span class="slider round"></span>
+                </label>
+                <span>JP</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="simulation-area">
+                <canvas id="simulationCanvas"></canvas>
+                <div class="chart-container">
+                    <canvas id="populationChart"></canvas>
+                </div>
+            </div>
+            <aside class="control-panel">
+                <section>
+                    <h2 data-lang-key="controls_title">Controls</h2>
+                    <div class="controls-group">
+                        <button id="startBtn" data-lang-key="start_btn">Start / Reset</button>
+                        <button id="pauseBtn" data-lang-key="pause_btn" disabled>Pause / Resume</button>
+                        <label for="speed" data-lang-key="speed_label">Speed: <span id="speed_val">10</span> FPS</label>
+                        <input type="range" id="speed" min="1" max="60" value="10">
+                    </div>
+                </section>
+
+                <section>
+                    <h2 data-lang-key="data_export_title">Data Export</h2>
+                    <div class="export-group">
+                        <button id="downloadPopCsvBtn" data-lang-key="download_pop_csv_btn" disabled>Download Population (CSV)</button>
+                        <button id="downloadDistCsvBtn" data-lang-key="download_dist_csv_btn" disabled>Download Distribution (CSV)</button>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 data-lang-key="stats_title">Statistics</h2>
+                    <div class="stats-group">
+                        <p><span data-lang-key="stat_step_label">Step</span>: <span id="stat_step">0</span></p>
+                        <p><span data-lang-key="stat_herb_label">Herbivores</span>: <span id="stat_herbivores">0</span></p>
+                        <p><span data-lang-key="stat_carn_label">Carnivores</span>: <span id="stat_carnivores">0</span></p>
+                        <p><span data-lang-key="stat_plant_label">Plants</span>: <span id="stat_plants">0</span></p>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 data-lang-key="legend_title">Legend</h2>
+                    <div class="legend-group">
+                        <div class="legend-item"><div class="color-box herbivore"></div><span data-lang-key="legend_herb">Herbivore (Circle)</span></div>
+                        <div class="legend-item"><div class="color-box carnivore"></div><span data-lang-key="legend_carn">Carnivore (Circle)</span></div>
+                        <div class="legend-item"><div class="color-box plant"></div><span data-lang-key="legend_plant">Plant (Square)</span></div>
+                        <p class="legend-note" data-lang-key="legend_note">Note: Animal opacity indicates energy level (brighter = higher energy).</p>
+                    </div>
+                </section>
+                
+                <section class="parameters">
+                    <h2 data-lang-key="params_title">Parameters</h2>
+                    <div class="param-group" id="param-container">
+                        <!-- JS will populate this section -->
+                    </div>
+                </section>
+            </aside>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
